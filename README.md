@@ -1,146 +1,119 @@
-# Weather App - Vanilla JavaScript
+# Weather App - TypeScript
 
-A comprehensive weather application built with pure vanilla JavaScript to demonstrate various JavaScript concepts and best practices.
+A comprehensive weather application built with TypeScript to demonstrate various JavaScript/TypeScript concepts and best practices.
 
 ## Features
 
 - **Current Weather**: Get real-time weather information for any city
 - **5-Day Forecast**: View weather forecast for the next 5 days
 - **Geolocation**: Use your current location to get weather data
+- **Multi-language**: English and Spanish support (i18n)
 - **Responsive Design**: Works on desktop and mobile devices
 - **Error Handling**: Proper error messages for various scenarios
 - **Local Storage**: Remembers your last searched city and recent searches
 
-## JavaScript Concepts Covered
+## Tech Stack
 
-This project demonstrates the following JavaScript concepts:
+- **TypeScript** — Strict type-checked source code
+- **SCSS (Sass)** — Compiled to CSS
+- **OpenWeatherMap API** — Weather data provider
+- **No frameworks** — Pure vanilla TS/HTML/CSS
 
-### Core Language Features
-- **Variables and Data Types**: `let`, `const`, primitive types, objects, arrays
-- **Functions**: Arrow functions, function expressions, methods
-- **Control Structures**: `if/else`, `try/catch`, loops
-- **Operators**: Arithmetic, comparison, logical, ternary
+## Project Structure
 
-### Object-Oriented Programming
-- **Classes**: ES6 class syntax with constructor and methods
-- **Objects**: Object literals, destructuring, property access
-- **this` Keyword**: Context binding in different scenarios
-
-### DOM Manipulation
-- **Element Selection**: `getElementById`, `querySelector`
-- **Content Manipulation**: `textContent`, `innerHTML`, `src`
-- **CSS Classes**: `classList.add()`, `classList.remove()`
-- **Dynamic Element Creation**: `createElement()`, `appendChild()`
-
-### Asynchronous Programming
-- **Promises**: Creating and handling promises
-- **Async/Await**: Modern asynchronous syntax
-- **Fetch API**: Making HTTP requests
-- **Error Handling**: `try/catch` with async functions
-
-### Data Storage
-- **Local Storage**: Storing and retrieving data
-- **JSON**: Parsing and stringifying data
-
-### APIs and Web Standards
-- **Geolocation API**: Getting user's location
-- **Fetch API**: Making network requests
-- **Date Objects**: Working with dates and time
-
-### Array Methods
-- **forEach()**: Iterating over arrays
-- **filter()**: Filtering array elements
-- **map()**: Transforming array elements
-- **reduce()**: Reducing arrays to single values
-- **slice()**: Creating array subsets
-
-### Modern JavaScript Features
-- **Template Literals**: String interpolation
-- **Destructuring**: Object and array destructuring
-- **Spread Operator**: Spreading arrays and objects
-- **Default Parameters**: Function parameter defaults
-
-### Event Handling
-- **Event Listeners**: Adding event handlers
-- **Event Objects**: Working with event data
-- **Form Submission**: Preventing default behavior
-
-### Error Handling and Debugging
-- **Try/Catch Blocks**: Exception handling
-- **Console Methods**: Logging for debugging
-- **User-Friendly Errors**: Displaying errors to users
+```
+weather-app/
+├── src/
+│   ├── types/
+│   │   ├── config.ts          # AppConfig interface
+│   │   ├── localization.ts    # i18n types (LanguagePack, Localization)
+│   │   └── weather.ts         # API response types (WeatherData, ForecastData, etc.)
+│   ├── services/
+│   │   ├── api.ts             # WeatherAPI class (all HTTP calls)
+│   │   └── storage.ts         # StorageService (localStorage helpers)
+│   ├── ui/
+│   │   ├── i18n.ts            # I18nManager (language switching & DOM translation)
+│   │   └── renderer.ts        # WeatherRenderer (DOM display logic)
+│   ├── utils.ts               # Date formatting, temperature conversion
+│   ├── config.ts              # .env file loader
+│   ├── localization.ts        # i18n string data (English, Spanish)
+│   └── app.ts                 # App orchestrator (event handling & coordination)
+├── dist/                      # Compiled JS output (gitignored)
+├── index.html                 # Main HTML
+├── styles.scss                # SCSS source
+├── style.css                  # Compiled CSS
+├── tsconfig.json              # TypeScript config
+├── package.json               # Dependencies & scripts
+└── README.md
+```
 
 ## Setup Instructions
 
 1. **Get an API Key**:
    - Sign up at [OpenWeatherMap](https://openweathermap.org/api)
    - Get your free API key
-   - Add your API key to the `.env` file:
+   - Create a `.env` file in the project root:
      ```
      API_KEY=your_actual_api_key_here
      BASE_URL=https://api.openweathermap.org/data/2.5
      GEO_URL=https://api.openweathermap.org/geo/1.0
      ```
 
-2. **Run the App**:
-   - **Option A (Simple)**: Open `index.html` directly in your web browser
-   - **Option B (Recommended)**: Use a local server to load configuration from `.env`:
-     ```bash
-     # Using Python (built-in)
-     python3 -m http.server 8000
-     
-     # Using npm start (recommended for this project)
-     npm run start
-     
-     # Using PHP
-     php -S localhost:8000
-     ```
-   - Open `http://localhost:8000` in your browser
+2. **Install Dependencies**:
+   ```bash
+   npm install
+   ```
+
+3. **Build & Run**:
+   ```bash
+   npm run build    # Compile TypeScript + SCSS
+   npm start        # Start local server
+   ```
+   Open `http://localhost:8080` in your browser.
+
+## NPM Scripts
+
+| Script | Description |
+|---|---|
+| `npm run build:ts` | Compile TypeScript to `dist/` |
+| `npm run watch:ts` | Watch & recompile TS on save |
+| `npm run build:css` | Compile SCSS to CSS |
+| `npm run watch:css` | Watch & recompile SCSS on save |
+| `npm run build` | Build both TS + CSS |
+| `npm run dev` | Build everything + start server |
+| `npm start` | Start http-server |
+
+## Development
+
+Run two terminals for live reloading during development:
+
+```bash
+# Terminal 1: Watch TypeScript
+npm run watch:ts
+
+# Terminal 2: Watch SCSS
+npm run watch:css
+```
+
+Then open `index.html` via a local server (`npm start`).
 
 ## How to Use
 
 1. **Search by City**: Enter a city name in the search box and click "Search"
 2. **Use Current Location**: Click "Use My Location" to get weather for your current position
 3. **View Forecast**: The app automatically shows a 5-day weather forecast
-4. **Recent Searches**: Your searches are saved locally for quick access
+4. **Change Language**: Use the language dropdown to switch between English and Spanish
+5. **Recent Searches**: Your searches are saved locally for quick access
 
-## File Structure
+## Architecture
 
-```
-weather-app/
-├── index.html      # Main HTML structure
-├── style.scss      # SCSS source file
-├── style.css       # Compiled CSS (generated from SCSS)
-├── app.js          # Main JavaScript application
-├── package.json    # Node.js dependencies and scripts
-└── README.md       # This file
-```
+The app follows a clean separation of concerns:
 
-## Development Setup
-
-1. **Install Dependencies**:
-   ```bash
-   npm install
-   ```
-
-2. **Compile SCSS** (one-time):
-   ```bash
-   npm run build-css
-   ```
-
-3. **Watch for SCSS changes** (during development):
-   ```bash
-   npm run watch-css
-   ```
-   This will automatically recompile `style.css` whenever you save changes to `style.scss`.
-
-## Styling
-
-This project uses SCSS (Sass) for styling with:
-- **Variables**: For colors, sizes, and reusable values
-- **Nesting**: Organized selector hierarchy
-- **Mixins**: Reusable style patterns
-- **Partials**: Modular stylesheet organization (can be extended)
+- **`WeatherAPI`** — Handles all HTTP requests to OpenWeatherMap
+- **`StorageService`** — Abstracts localStorage operations
+- **`I18nManager`** — Manages language switching and DOM translation
+- **`WeatherRenderer`** — Renders weather data and forecasts to the DOM
+- **`WeatherApp`** — Slim orchestrator that wires everything together
 
 ## Browser Compatibility
 

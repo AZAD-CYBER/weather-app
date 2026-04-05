@@ -162,9 +162,24 @@
         </footer>
     </div>
 
-    <script src="localization.js"></script>
-    <script src="config.js"></script>
-    <script src="app.js"></script>
+    <!-- Types (no runtime output, but loaded for consistency) -->
+    <script src="dist/types/config.js"></script>
+    <script src="dist/types/localization.js"></script>
+    <script src="dist/types/weather.js"></script>
+
+    <!-- Utils & Services -->
+    <script src="dist/utils.js"></script>
+    <script src="dist/localization.js"></script>
+    <script src="dist/config.js"></script>
+    <script src="dist/services/storage.js"></script>
+    <script src="dist/services/api.js"></script>
+
+    <!-- UI -->
+    <script src="dist/ui/i18n.js"></script>
+    <script src="dist/ui/renderer.js"></script>
+
+    <!-- App -->
+    <script src="dist/app.js"></script>
     <!-- Links to the external JavaScript files for localization data and functionality -->
 </body>
 </html>

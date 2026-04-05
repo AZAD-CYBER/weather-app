@@ -1,4 +1,4 @@
-window.localization = {
+(window as unknown as { localization: Localization }).localization = {
     english: {
         meta: {
             pageTitle: 'Weather App - Vanilla JS'

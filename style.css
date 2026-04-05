@@ -105,6 +105,7 @@ header p {
 .weather-display .weather-header h2 {
   font-size: 2rem;
   margin-bottom: 5px;
+  color: #333;
 }
 .weather-display .weather-header #country {
   color: #666;
