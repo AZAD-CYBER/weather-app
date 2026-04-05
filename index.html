@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<!-- This is the document type declaration for HTML5, ensuring the browser renders the page in standards mode -->
+<html lang="en">
+<!-- The root element of the HTML document, with lang attribute set to 'en' for English language support and better accessibility -->
+
+<head>
+    <!-- The head section contains metadata about the document, such as title, character encoding, and links to external resources -->
+    <meta charset="UTF-8">
+    <!-- Specifies the character encoding as UTF-8, which supports a wide range of characters including international symbols -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Ensures the page is responsive on mobile devices by setting the viewport width to the device width and initial zoom level -->
+    <meta name="description" content="A simple weather app built with Vanilla JavaScript that provides current weather information and 5-day forecast for any city.">
+    <!-- Provides a brief description of the page for search engines and social media sharing -->
+    <meta name="keywords" content="weather app, vanilla javascript, current weather, forecast, openweathermap">
+    <!-- Keywords for SEO to help search engines understand the page content -->
+    <meta name="author" content="Your Name">
+    <!-- Specifies the author of the document -->
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <!-- Links to a favicon for the browser tab icon -->
+    <title>Weather App - Vanilla JS</title>
+    <!-- The title of the page that appears in the browser tab -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Links to the compiled CSS file for styling the page -->
+</head>
+
+<body>
+    <!-- The body element contains the visible content of the web page -->
+    <div class="container">
+        <!-- Main container div to wrap the entire content for layout purposes -->
+
+        <header>
+            <!-- Header section for the top part of the page, typically containing the main heading and introductory text -->
+            <h1 data-i18n="title">Weather App</h1>
+            <!-- Main heading of the page -->
+            <p data-i18n="subtitle">Get current weather information for any city</p>
+            <!-- Subtitle or description paragraph -->
+        </header>
+
+        <div class="language-switcher">
+            <!-- Language selector for multi-language support -->
+            <label for="language-select" data-i18n="languageLabel">Language:</label>
+            <select id="language-select" aria-label="Choose language">
+                <option value="english">English</option>
+                <option value="spanish">Español</option>
+            </select>
+        </div>
+
+        <main>
+            <!-- Main content area where the primary functionality is displayed -->
+
+            <section class="search-section">
+                <!-- Section for the search functionality -->
+                <form id="weather-form" role="search" aria-label="Search for weather by city">
+                    <!-- Form element for user input, with ARIA attributes for accessibility -->
+                    <input type="text" id="city-input" data-i18n-placeholder="searchPlaceholder" placeholder="Enter city name..." required aria-describedby="search-help">
+                    <!-- Text input field for city name, required for form submission, with ARIA description -->
+                    <button type="submit" id="search-btn" data-i18n="searchButton" data-i18n-aria="searchAriaLabel">Search</button>
+                    <!-- Submit button for the form, with ARIA label for screen readers -->
+                </form>
+                <p id="search-help" class="sr-only" data-i18n="searchHelp">Enter a city name to get weather information</p>
+                <!-- Hidden help text for screen readers -->
+                <button id="location-btn" class="location-btn" data-i18n="locationButton" data-i18n-aria="locationAriaLabel">Use My Location</button>
+                <!-- Button to get weather based on user's current location, with ARIA label -->
+            </section>
+
+            <section id="weather-display" class="weather-display hidden" aria-live="polite" aria-atomic="true">
+                <!-- Section for displaying current weather data, hidden by default, with ARIA attributes for dynamic content updates -->
+                <article class="weather-card">
+                    <!-- Article element for the weather information card -->
+                    <header class="weather-header">
+                        <!-- Header for the weather card -->
+                        <h2 id="city-name"></h2>
+                        <!-- City name heading -->
+                        <span id="country"></span>
+                        <!-- Country code or name -->
+                    </header>
+                    <div class="weather-main">
+                        <!-- Main weather information container -->
+                        <figure class="weather-icon">
+                            <!-- Figure element for the weather icon -->
+                            <img id="weather-icon" src="" alt="Current weather condition icon">
+                            <!-- Weather icon image with alt text for accessibility -->
+                        </figure>
+                        <div class="temperature">
+                            <!-- Temperature display -->
+                            <span id="temp"></span>
+                            <!-- Temperature value -->
+                            <span class="unit">°C</span>
+                            <!-- Temperature unit -->
+                        </div>
+                        <div class="description" id="description"></div>
+                        <!-- Weather description -->
+                    </div>
+                    <div class="weather-details">
+                        <!-- Container for detailed weather information -->
+                        <div class="detail">
+                            <!-- Individual detail item -->
+                            <span class="label">Feels like:</span>
+                            <!-- Label for feels-like temperature -->
+                            <span id="feels-like"></span>
+                            <!-- Feels-like temperature value -->
+                        </div>
+                        <div class="detail">
+                            <span class="label">Humidity:</span>
+                            <span id="humidity"></span>%
+                            <!-- Humidity percentage -->
+                        </div>
+                        <div class="detail">
+                            <span class="label">Wind Speed:</span>
+                            <span id="wind-speed"></span> km/h
+                            <!-- Wind speed -->
+                        </div>
+                        <div class="detail">
+                            <span class="label">Pressure:</span>
+                            <span id="pressure"></span> hPa
+                            <!-- Atmospheric pressure -->
+                        </div>
+                        <div class="detail">
+                            <span class="label">Visibility:</span>
+                            <span id="visibility"></span> km
+                            <!-- Visibility distance -->
+                        </div>
+                        <div class="detail">
+                            <span class="label">UV Index:</span>
+                            <span id="uv-index"></span>
+                            <!-- UV index value -->
+                        </div>
+                    </div>
+                    <footer class="last-updated">
+                        <!-- Footer for the weather card with last updated time -->
+                        Last updated: <span id="last-updated"></span>
+                        <!-- Timestamp of last update -->
+                    </footer>
+                </article>
+            </section>
+
+            <section id="forecast-display" class="forecast-display hidden" aria-live="polite">
+                <!-- Section for the 5-day forecast, hidden by default, with ARIA for dynamic updates -->
+                <h3 id="forecast-title" data-i18n="forecastTitle">5-Day Forecast</h3>
+                <!-- Heading for the forecast section -->
+                <div id="forecast-container" class="forecast-container" role="list" aria-label="5-day weather forecast">
+                    <!-- Container for forecast items, with ARIA role and label -->
+                </div>
+            </section>
+
+            <div id="error-message" class="error-message hidden" role="alert" aria-live="assertive"></div>
+            <!-- Error message display area, with ARIA role for announcements -->
+
+            <div id="loading" class="loading hidden" aria-live="polite">
+                <!-- Loading indicator, with ARIA for status updates -->
+                <div class="spinner" aria-hidden="true"></div>
+                <!-- Spinner animation, hidden from screen readers -->
+                <p id="loading-text" data-i18n="loading">Loading weather data...</p>
+                <!-- Loading text -->
+            </div>
+        </main>
+
+        <footer>
+            <!-- Footer section for additional information -->
+            <p data-i18n="footerText">Built with Vanilla JavaScript | Data from OpenWeatherMap</p>
+            <!-- Footer text with credits -->
+        </footer>
+    </div>
+
+    <script src="localization.js"></script>
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+    <!-- Links to the external JavaScript files for localization data and functionality -->
+</body>
+</html>
